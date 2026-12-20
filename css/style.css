@@ -1,47 +1,91 @@
-main {
-  height: 100vh;
-  display: grid;
-  place-items: center;
+@import url("https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap");
+:root {
+  --pri-clr: hsl(8, 71%, 60%);
+  --sec-clr: hsl(8, 71%, 48%);
+  --bg-clr: hsl(8, 71%, 96%);
+  --bt-clr: hsl(8, 71%, 94%);
+  --txt-h: hsl(29, 77%, 86%);
+  --txt-clr: hsl(0, 20%, 10%);
+
+  --s-sm: 8px;
+  --s-base: 16px;
+  --s-md: 24px;
+  --s-lg: 32px;
+  --s-xl: 48px;
 }
 
 html {
-  font-size: 62.5%;
+  font-family: "Archivo", sans-serif;
+  font-size: var(--s-base);
+}
+body {
+  background-color: var(--bg-clr);
+}
+main {
+  margin: auto;
+  max-width: 400px;
+  margin-top: calc(2 * var(--s-md));
 }
 
-#calculator {
-  max-width: 600px;
-  padding: 2.5rem;
-  border: 2px solid rgb(185, 185, 185);
+section {
+  display: block;
+  background-color: var(--pri-clr);
+  max-width: 422px;
 }
-#display {
-  border: 1px solid #a7a7a7;
-  padding: 1rem;
-  background-color: #e7e7e7;
-  height: 4rem;
-  text-align: right;
-  margin-bottom: 3rem;
-  font-size: 2rem;
-  font-weight: 600;
+.screen-container {
+  padding: var(--s-md) var(--s-base);
 }
-button {
-  border: 2px solid #e2e2e2;
-  width: 5rem;
-  background-color: white;
+.screen {
+  padding-inline: var(--s-sm);
+  height: 120px;
+  border: 1px solid var(--txt-clr);
+  border-radius: 2px;
+  background-color: var(--bg-clr);
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
   text-align: center;
-  height: 5rem;
-  border-radius: 100%;
-  font-size: 2rem;
-  font-weight: 600;
-  cursor: pointer;
+  overflow-y: auto;
 }
-
-.buttons {
+h2 {
+  font-size: var(--s-xl);
+  color: var(--txt-clr);
+  white-space: normal;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.keys {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  gap: var(--s-sm);
+  padding-inline: var(--s-base);
+  padding-block: var(--s-lg);
+}
+
+button {
+  padding-block: 12px;
+  outline: none;
+  background-color: var(--bt-clr);
+  border: 1px solid var(--txt-clr);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--txt-clr);
+
+  transition:
+    transform 0.05s ease,
+    box-shadow 0.05s ease;
 }
 
 button:hover {
-  transition: all 0.2s ease-in;
-  border-color: rgb(255, 128, 0);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--txt-clr);
+  background: var(--bg-clr);
+}
+.zero {
+  grid-column: span 2;
+}
+button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--txt-clr);
 }
